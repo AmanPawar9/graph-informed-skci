@@ -76,12 +76,12 @@ def gi_skci_test(
     )
     
     # 4. Perform permutation test to estimate p-value
-    np.random.seed(seed)
+    generator = torch.Generator().manual_seed(seed)
     perm_stats = []
     
     for _ in range(n_perms):
         # Permute Y's kernel matrix, which is equivalent to permuting Y's samples
-        perm_indices = torch.randperm(Ky.shape[0])
+        perm_indices = torch.randperm(Ky.shape[0], generator=generator)
         Ky_perm = Ky[perm_indices][:, perm_indices]
         
         perm_stat = compute_gi_kcit_statistic(
